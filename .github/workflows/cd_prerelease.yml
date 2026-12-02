@@ -45,9 +45,10 @@ jobs:
     - name: Add Release Candidate (-rc.${{github.run_number}}) suffix to Version Number
       run : |
         [xml]$projXml = get-content "${{env.PROJ_PATH}}"
-        $currentVer = $projXml.Project.PropertyGroup.Version
+        $versionNode = $projXml.SelectSingleNode('/Project/PropertyGroup/Version')
+        $currentVer = $versionNode.InnerText
         $newVer = $currentVer + "-rc.${{github.run_number}}"
-        $projXml.Project.PropertyGroup.Version = $newVer
+        $versionNode.InnerText = $newVer
         $projXml.save("${{env.PROJ_PATH}}")
 
     - name: Get Version From CommonHelpers Project
@@ -59,9 +60,10 @@ jobs:
     - name: Add Release Candidate (-rc.${{github.run_number}}) suffix to Maui Version Number
       run : |
         [xml]$projXml = get-content "${{env.PROJ_PATH_MAUI}}"
-        $currentVer = $projXml.Project.PropertyGroup.Version
+        $versionNode = $projXml.SelectSingleNode('/Project/PropertyGroup/Version')
+        $currentVer = $versionNode.InnerText
         $newVer = $currentVer + "-rc.${{github.run_number}}"
-        $projXml.Project.PropertyGroup.Version = $newVer
+        $versionNode.InnerText = $newVer
         $projXml.save("${{env.PROJ_PATH_MAUI}}")
 
     - name: Get Version From CommonHelpers.Maui Project

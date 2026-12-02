@@ -48,15 +48,17 @@ jobs:
     - name: Add Alpha (-alpha.${{github.run_number}}) suffix to Version Numbers
       run : |
         [xml]$projXml = get-content "${{env.PROJ_PATH}}"
-        $currentVer = $projXml.Project.PropertyGroup.Version
+        $versionNode = $projXml.SelectSingleNode('/Project/PropertyGroup/Version')
+        $currentVer = $versionNode.InnerText
         $newVer = $currentVer + "-alpha.${{github.run_number}}"
-        $projXml.Project.PropertyGroup.Version = $newVer
+        $versionNode.InnerText = $newVer
         $projXml.save("${{env.PROJ_PATH}}")
 
         [xml]$projXmlMaui = get-content "${{env.PROJ_PATH_MAUI}}"
-        $currentVerMaui = $projXmlMaui.Project.PropertyGroup.Version
+        $versionNodeMaui = $projXmlMaui.SelectSingleNode('/Project/PropertyGroup/Version')
+        $currentVerMaui = $versionNodeMaui.InnerText
         $newVerMaui = $currentVerMaui + "-alpha.${{github.run_number}}"
-        $projXmlMaui.Project.PropertyGroup.Version = $newVerMaui
+        $versionNodeMaui.InnerText = $newVerMaui
         $projXmlMaui.save("${{env.PROJ_PATH_MAUI}}")
 
     - name: Get CommonHelpers Version Number From Project

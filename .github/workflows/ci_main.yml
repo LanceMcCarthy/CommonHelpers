@@ -46,9 +46,10 @@ jobs:
     - name: Add Alpha (-alpha) suffix to Version Number
       run : |
         [xml]$projXml = get-content "${{env.PROJ_PATH}}"
-        $currentVer = $projXml.Project.PropertyGroup.Version
+        $versionNode = $projXml.SelectSingleNode('/Project/PropertyGroup/Version')
+        $currentVer = $versionNode.InnerText
         $newVer = $currentVer + "-alpha.${{github.run_number}}"
-        $projXml.Project.PropertyGroup.Version = $newVer
+        $versionNode.InnerText = $newVer
         $projXml.save("${{env.PROJ_PATH}}")
 
     - name: Restore & Build CommonHelpers
