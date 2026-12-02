@@ -3,9 +3,9 @@
 ## Repository structure
 
 - `src/CommonHelpers` is the core `netstandard2.0` library and produces the `CommonHelpers` NuGet package.
-- `src/CommonHelpers.Maui` is the .NET 10 MAUI companion package and consumes `CommonHelpers`.
-- `src/CommonHelpers.Tests` is the .NET 10 MSTest project.
-- GitHub Actions workflows run on Windows and use the .NET 10 SDK.
+- `src/CommonHelpers.Maui` is the .NET 10 and 11 MAUI companion package and consumes `CommonHelpers`.
+- `src/CommonHelpers.Tests` is the .NET 10 and 11 MSTest project.
+- GitHub Actions workflows run on Windows, build with the .NET 11 SDK, and install .NET 10 for tests.
 
 ## Testing conventions
 
@@ -24,7 +24,8 @@
   dotnet test -c Release --no-build --logger GitHubActions --blame-crash --collect:"XPlat Code Coverage" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
   ```
 
-- Do not add `--runtime any` to the `dotnet test --no-build` command. The test build produces `bin\Release\net10.0\CommonHelpers.Tests.dll`; specifying that runtime makes the test runner incorrectly look under `net10.0\any`.
+- Do not add `--runtime any` to the `dotnet test --no-build` command. The test build produces assemblies under `bin\Release\net10.0` and `bin\Release\net11.0`; specifying that runtime makes the test runner incorrectly look under a runtime-specific directory.
+- Keep test frameworks sequential: file tests use shared temporary filenames.
 - Keep `--no-dependencies` on the test build. Without it, the project reference rebuilds and repackages `CommonHelpers`, causing duplicate SBOM generation and manifest-deletion warnings.
 - Cancellation tests should assert the public cancellation contract through `OperationCanceledException` unless an exact subtype is part of the API contract. Use deterministic canceled tasks such as `Task.FromCanceled<T>` rather than scheduling-dependent `Task.Run` cancellation.
 - MSTest equality assertions always use expected value first and actual value second:

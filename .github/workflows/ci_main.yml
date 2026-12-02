@@ -11,7 +11,9 @@ on:
       # - '.github/workflows/ci_main.yml'
 
 env:
-  DOTNET_SDK_VERSION: '10.0.x'
+  DOTNET_SDK_VERSION: |
+    10.0.x
+    11.0.x
   PROJ_PATH: 'src/CommonHelpers/CommonHelpers.csproj'
 
 jobs:

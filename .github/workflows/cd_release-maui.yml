@@ -8,7 +8,9 @@ on:
   workflow_dispatch:
 
 env:
-  DOTNET_SDK_VERSION: '10.0.x'
+  DOTNET_SDK_VERSION: |
+    10.0.x
+    11.0.x
   PROJ_PATH: 'src/CommonHelpers/CommonHelpers.csproj'
   PROJ_PATH_MAUI: 'src/CommonHelpers.Maui/CommonHelpers.Maui.csproj'
 
@@ -70,7 +72,7 @@ jobs:
     - name: Restore & Build CommonHelpers.Maui
       working-directory: src/CommonHelpers.Maui
       run: |
-        dotnet install "CommonHelpers" --version "${{steps.get-version.outputs.package-version}}"
+        dotnet add package "CommonHelpers" --version "${{steps.get-version.outputs.package-version}}"
         dotnet restore --runtime any --ignore-failed-sources
         dotnet build -c Release --no-restore
 

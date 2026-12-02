@@ -2,6 +2,9 @@
 
 This is a library containing some commonly needed helpers for .NET MAUI C#/XAML projects. The goal is to build on top of the more popular [CommonHelpers package](https://github.com/LanceMcCarthy/CommonHelpers/tree/main/src/CommonHelpers), but with .NET MAUI-specialized functionality.
 
+The package targets .NET MAUI 10 and 11, including Android, iOS, Mac Catalyst, and Windows.
+The .NET 11 Android target requires Android 7.0 (API 24) or later.
+
 | Package | NuGet.org | Features & Docs |
 |---------|-----------|-----------------|
 | `CommonHelpers.Maui` | [![#](https://img.shields.io/nuget/v/CommonHelpers.Maui.svg)](https://www.nuget.org/packages/CommonHelpers.Maui/) | [README](https://github.com/LanceMcCarthy/CommonHelpers/tree/main/src/CommonHelpers.Maui) |

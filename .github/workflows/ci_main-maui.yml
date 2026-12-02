@@ -12,7 +12,9 @@ on:
       #- '.github/workflows/ci_main-maui.yml'
 
 env:
-  DOTNET_SDK_VERSION: '10.0.x'
+  DOTNET_SDK_VERSION: |
+    10.0.x
+    11.0.x
   PROJ_PATH: 'src/CommonHelpers/CommonHelpers.csproj'
   PROJ_PATH_MAUI: 'src/CommonHelpers.Maui/CommonHelpers.Maui.csproj'
 
